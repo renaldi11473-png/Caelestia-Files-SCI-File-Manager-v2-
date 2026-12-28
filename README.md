@@ -45,6 +45,17 @@ Agar tidak membingungkan bagi yang mengunduh repositori ini:
 3. **Bungkus Web App ini Menjadi Aplikasi Desktop (Untuk Developer)**  
    Jika Anda ingin tampilan React ini benar-benar mengakses berkas asli komputer, Anda dapat memodifikasi proyek ini dengan membungkusnya ke dalam **Tauri** (Rust backend + webview ringan) atau **Electron** lalu mengganti operasi VFS di `src/App.tsx` dengan API filesystem native (`@tauri-apps/plugin-fs` atau `fs` Node.js).
 
+### Keterbatasan Saat Ini (Untuk Dijadikan Aplikasi Native)
+
+Proyek ini **belum** menyertakan tiga komponen inti berikut sehingga berguna sebagai acuan bagi pengembang yang ingin membangun versi native Linux:
+
+- **Backend Sistem Operasi (Filesystem API):** Tidak ada kode yang berinteraksi dengan kernel Linux untuk membaca, menulis, memindahkan, atau menghapus file asli.
+  - *Yang perlu ditambahkan:* Backend Rust (`std::fs`, `tokio::fs`, dan `notify` untuk *file watcher* real-time di Tauri), atau modul `fs` Node.js (Electron), serta dukungan *Trash* (`trash` crate / spesifikasi FreeDesktop Trash) dan penanganan izin POSIX (`chmod`/`chown`).
+- **Integrasi Native (Desktop API):** Tidak menggunakan framework aplikasi desktop native (seperti Qt/PyQt, GTK, atau Tauri/Rust) yang diperlukan untuk aplikasi file manager Linux yang stabil.
+  - *Yang perlu ditambahkan:* Layer desktop native (misalnya **Tauri + Rust** untuk mempertahankan UI React ini, atau porting ke **GTK 4 / Libadwaita**, **Qt 6 / QML**, maupun **GPUI**), ditambah integrasi XDG (`xdg-open`, `xdg-mime`, drag-and-drop antar jendela, clipboard sistem, thumbnailer `tumbler`/`ffmpegthumbnailer`, dan *desktop portal*).
+- **Manajemen Proses & Mount:** Tidak memiliki logika untuk mendeteksi mount points sistem, zram, atau partisi secara real-time.
+  - *Yang perlu ditambahkan:* Pembacaan `/proc/mounts` (atau `findmnt -J` / `lsblk -J`), pemantauan `zram` melalui `zramctl` / `/sys/block/zram*`, serta deteksi *hotplug* perangkat USB/NVMe lewat `udisks2` (D-Bus) atau `udev` agar sidebar **Drive & Mount** selalu akurat dan mendukung mount/unmount langsung.
+
 ---
 
 ## ✨ Fitur Utama
