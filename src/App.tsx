@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowUp, FolderOpen, X } from 'lucide-react';
 import { BreadcrumbBar } from './components/BreadcrumbBar';
 import { ContextMenu } from './components/ContextMenu';
+import { FileIcon } from './components/FileIcon';
 import { FilePreviewModal } from './components/FilePreviewModal';
 import { FileViewport } from './components/FileViewport';
 import { NewItemModal } from './components/NewItemModal';
 import { Sidebar } from './components/Sidebar';
 import { StatusFooter } from './components/StatusFooter';
 import { TabStrip } from './components/TabStrip';
+import { ThunarThemeModal } from './components/ThunarThemeModal';
 import { TopBar } from './components/TopBar';
 import { WallpaperSyncBar } from './components/WallpaperSyncBar';
 import {
@@ -26,6 +29,7 @@ import type {
   NewItemModalState,
   SortDirection,
   SortField,
+  UndoSnapshot,
   ViewMode,
   VirtualFileSystem,
   WallpaperId,
@@ -50,7 +54,24 @@ function loadInitialVfs(): VirtualFileSystem {
     if (!raw) return INITIAL_VFS;
     const parsed = JSON.parse(raw) as VirtualFileSystem;
     if (parsed && typeof parsed === 'object' && Array.isArray(parsed['~/.config/caelestia'])) {
-      return parsed;
+      const merged: VirtualFileSystem = { ...INITIAL_VFS, ...parsed };
+      // Ensure archive entries stay browsable for returning sessions
+      for (const path of Object.keys(INITIAL_VFS)) {
+        if (!merged[path]) merged[path] = INITIAL_VFS[path];
+      }
+      if (merged['~/Downloads']) {
+        merged['~/Downloads'] = merged['~/Downloads'].map((item) => {
+          const seed = INITIAL_VFS['~/Downloads'].find((s) => s.id === item.id);
+          return seed?.isArchive ? { ...item, isArchive: true, targetPath: seed.targetPath, type: seed.type } : item;
+        });
+      }
+      if (merged['/mnt/nvme-data']) {
+        merged['/mnt/nvme-data'] = merged['/mnt/nvme-data'].map((item) => {
+          const seed = INITIAL_VFS['/mnt/nvme-data'].find((s) => s.id === item.id);
+          return seed?.isArchive ? { ...item, isArchive: true, targetPath: seed.targetPath, type: seed.type } : item;
+        });
+      }
+      return merged;
     }
   } catch {
     // ignore storage errors
@@ -96,8 +117,12 @@ export default function App() {
     open: false,
     kind: 'file',
   });
+  const [thunarModalOpen, setThunarModalOpen] = useState(false);
+  const [dualPane, setDualPane] = useState(false);
+  const [secondaryPath, setSecondaryPath] = useState('~/Downloads');
+  const [undoStack, setUndoStack] = useState<UndoSnapshot[]>([]);
   const [statusMessage, setStatusMessage] = useState(
-    'Siap · Klik 2x folder untuk masuk · Klik 2x nama file atau tekan F2 untuk ubah nama'
+    'Siap · Space: Quick Look · F2: Ubah nama · F3: Panel Ganda · Ctrl+Z: Undo'
   );
 
   const activeTheme = WALLPAPERS[wallpaperId];
@@ -295,40 +320,59 @@ export default function App() {
     [tabs, vfs]
   );
 
+  const pushUndo = useCallback(
+    (snapshotVfs: VirtualFileSystem, description: string) => {
+      setUndoStack((prev) => [...prev.slice(-19), { vfs: snapshotVfs, description }]);
+    },
+    []
+  );
+
+  const handleUndo = useCallback(() => {
+    setUndoStack((prev) => {
+      if (prev.length === 0) return prev;
+      const last = prev[prev.length - 1];
+      setVfs(last.vfs);
+      setStatusMessage(`Diurungkan: ${last.description}`);
+      return prev.slice(0, -1);
+    });
+  }, []);
+
   const handleCommitRename = useCallback(
     (fileId: string, newName: string) => {
       const trimmed = newName.trim();
       setRenamingFileId(null);
       if (!trimmed) return;
 
-      setVfs((prev) => {
-        const list = prev[activeTab.path] ?? [];
-        const target = list.find((f) => f.id === fileId);
-        if (!target || target.name === trimmed) return prev;
+      const list = vfs[activeTab.path] ?? [];
+      const target = list.find((f) => f.id === fileId);
+      if (!target || target.name === trimmed) return;
 
-        const oldName = target.name;
-        const updatedList = list.map((f) =>
-          f.id === fileId
-            ? {
-                ...f,
-                name: trimmed,
-                ...(f.isDir ? {} : inferFileMeta(trimmed)),
-                modified: formatNowIndonesian(),
-                modifiedSort: Math.floor(Date.now() / 1000),
-              }
-            : f
-        );
-        setStatusMessage(`Berhasil ubah nama: ${oldName} → ${trimmed}`);
-        return { ...prev, [activeTab.path]: updatedList };
-      });
+      pushUndo(vfs, `Ubah nama ${target.name} → ${trimmed}`);
+      const oldName = target.name;
+      const updatedList = list.map((f) =>
+        f.id === fileId
+          ? {
+              ...f,
+              name: trimmed,
+              ...(f.isDir || f.isArchive ? {} : inferFileMeta(trimmed)),
+              modified: formatNowIndonesian(),
+              modifiedSort: Math.floor(Date.now() / 1000),
+            }
+          : f
+      );
+      setVfs((prev) => ({ ...prev, [activeTab.path]: updatedList }));
+      setStatusMessage(`Berhasil ubah nama: ${oldName} → ${trimmed}`);
     },
-    [activeTab.path]
+    [activeTab.path, vfs, pushUndo]
   );
 
   const handleOpenItem = useCallback(
     (file: FileEntry) => {
-      if (file.isDir && file.targetPath) {
+      if ((file.isDir || file.isArchive) && file.targetPath) {
         navigateTabTo(file.targetPath);
+        if (file.isArchive) {
+          setStatusMessage(`Membuka arsip sebagai folder: ${file.name}`);
+        }
         return;
       }
       setSelectedFileId(file.id);
@@ -340,29 +384,27 @@ export default function App() {
   const handleSaveFileContent = useCallback(
     (fileId: string, content: string) => {
       const bytes = new Blob([content]).size;
-      setVfs((prev) => {
-        const list = prev[activeTab.path] ?? [];
-        const updated = list.map((f) =>
-          f.id === fileId
-            ? {
-                ...f,
-                preview: content,
-                sizeBytes: bytes,
-                size: formatBytes(bytes),
-                modified: formatNowIndonesian(),
-                modifiedSort: Math.floor(Date.now() / 1000),
-              }
-            : f
-        );
-        const saved = updated.find((f) => f.id === fileId);
-        if (saved) {
-          setStatusMessage(`Perubahan disimpan: ${saved.name} (${formatBytes(bytes)})`);
-        }
-        return { ...prev, [activeTab.path]: updated };
-      });
+      const list = vfs[activeTab.path] ?? [];
+      const saved = list.find((f) => f.id === fileId);
+      if (!saved) return;
+      pushUndo(vfs, `Sunting ${saved.name}`);
+      const updated = list.map((f) =>
+        f.id === fileId
+          ? {
+              ...f,
+              preview: content,
+              sizeBytes: bytes,
+              size: formatBytes(bytes),
+              modified: formatNowIndonesian(),
+              modifiedSort: Math.floor(Date.now() / 1000),
+            }
+          : f
+      );
+      setVfs((prev) => ({ ...prev, [activeTab.path]: updated }));
+      setStatusMessage(`Perubahan disimpan: ${saved.name} (${formatBytes(bytes)})`);
       setPreviewFileId(null);
     },
-    [activeTab.path]
+    [activeTab.path, vfs, pushUndo]
   );
 
   const handleCreateItem = useCallback(
@@ -370,6 +412,7 @@ export default function App() {
       const id = `item-${Date.now()}`;
       const nowSec = Math.floor(Date.now() / 1000);
       const modified = formatNowIndonesian();
+      pushUndo(vfs, `Buat ${kind === 'folder' ? 'folder' : 'berkas'} ${name}`);
 
       if (kind === 'folder') {
         const newPath = `${activeTab.path}/${name}`;
@@ -417,7 +460,7 @@ export default function App() {
         setStatusMessage(`Berkas baru dibuat: ${name}`);
       }
     },
-    [activeTab.path]
+    [activeTab.path, vfs, pushUndo]
   );
 
   const handleDuplicateItem = useCallback(
@@ -428,6 +471,7 @@ export default function App() {
         !file.isDir && dotIdx > 0
           ? `${file.name.slice(0, dotIdx)}-salinan${file.name.slice(dotIdx)}`
           : `${file.name}-salinan`;
+      pushUndo(vfs, `Duplikat ${file.name}`);
       const newEntry: FileEntry = {
         ...file,
         id,
@@ -444,20 +488,19 @@ export default function App() {
       setSelectedFileId(id);
       setStatusMessage(`Duplikat dibuat: ${copyName}`);
     },
-    [activeTab.path]
+    [activeTab.path, vfs, pushUndo]
   );
 
   const handleDeleteItem = useCallback(
     (file: FileEntry) => {
-      setVfs((prev) => {
-        const list = (prev[activeTab.path] ?? []).filter((f) => f.id !== file.id);
-        setSelectedFileId(list[0]?.id ?? null);
-        return { ...prev, [activeTab.path]: list };
-      });
+      pushUndo(vfs, `Hapus ${file.name}`);
+      const list = (vfs[activeTab.path] ?? []).filter((f) => f.id !== file.id);
+      setSelectedFileId(list[0]?.id ?? null);
+      setVfs((prev) => ({ ...prev, [activeTab.path]: list }));
       if (previewFileId === file.id) setPreviewFileId(null);
-      setStatusMessage(`Dihapus: ${file.name}`);
+      setStatusMessage(`Dihapus: ${file.name} (Ctrl+Z untuk mengurungkan)`);
     },
-    [activeTab.path, previewFileId]
+    [activeTab.path, previewFileId, vfs, pushUndo]
   );
 
   const handleCopyPath = useCallback((fullPath: string) => {
@@ -490,10 +533,36 @@ export default function App() {
         target?.tagName === 'TEXTAREA' ||
         target?.isContentEditable;
 
-      if (e.key === 'F2' && selectedFileId && !isEditingInput && !previewFileId) {
+      if (e.key === 'F2' && selectedFileId && !isEditingInput && !previewFileId && !thunarModalOpen) {
         e.preventDefault();
         setRenamingFileId(selectedFileId);
         return;
+      }
+
+      if (e.key === 'F3' && !isEditingInput) {
+        e.preventDefault();
+        setDualPane((d) => {
+          const next = !d;
+          setStatusMessage(next ? 'Panel Ganda diaktifkan (F3)' : 'Panel Ganda dinonaktifkan');
+          return next;
+        });
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !isEditingInput) {
+        e.preventDefault();
+        handleUndo();
+        return;
+      }
+
+      if (e.key === ' ' && selectedFileId && !isEditingInput && !previewFileId && !thunarModalOpen && !newItemModal.open && !renamingFileId) {
+        const file = currentDirectoryFiles.find((f) => f.id === selectedFileId);
+        if (file && !file.isDir) {
+          e.preventDefault();
+          setPreviewFileId(file.id);
+          setStatusMessage(`Quick Look: ${file.name}`);
+          return;
+        }
       }
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 't') {
@@ -502,7 +571,14 @@ export default function App() {
         return;
       }
 
-      if (e.key === 'Delete' && selectedFileId && !isEditingInput && !previewFileId && !newItemModal.open) {
+      if (
+        e.key === 'Delete' &&
+        selectedFileId &&
+        !isEditingInput &&
+        !previewFileId &&
+        !newItemModal.open &&
+        !thunarModalOpen
+      ) {
         const file = currentDirectoryFiles.find((f) => f.id === selectedFileId);
         if (file) {
           e.preventDefault();
@@ -517,9 +593,12 @@ export default function App() {
     selectedFileId,
     previewFileId,
     newItemModal.open,
+    thunarModalOpen,
+    renamingFileId,
     currentDirectoryFiles,
     handleAddTab,
     handleDeleteItem,
+    handleUndo,
   ]);
 
   return (
@@ -545,6 +624,7 @@ export default function App() {
         onToggleSidebar={() => setSidebarCollapsed((c) => !c)}
         onToggleWallpaperDrawer={() => setWallpaperDrawerOpen((o) => !o)}
         wallpaperDrawerOpen={wallpaperDrawerOpen}
+        onOpenThunarExport={() => setThunarModalOpen(true)}
         onQuickRename={() => {
           if (selectedFileId) setRenamingFileId(selectedFileId);
         }}
@@ -591,6 +671,8 @@ export default function App() {
             itemCount={visibleFiles.length}
             activeTag={activeTag}
             viewMode={viewMode}
+            dualPane={dualPane}
+            canUndo={undoStack.length > 0}
             onNavigateUp={() => navigateTabTo(getParentPath(activeTab.path))}
             onNavigatePath={navigateTabTo}
             onChangeViewMode={(mode) => {
@@ -599,33 +681,118 @@ export default function App() {
                 mode === 'grid' ? 'Tampilan diubah ke Grid' : 'Tampilan diubah ke Daftar'
               );
             }}
+            onToggleDualPane={() => {
+              setDualPane((d) => {
+                const next = !d;
+                setStatusMessage(next ? 'Panel Ganda diaktifkan (F3)' : 'Panel Ganda dinonaktifkan');
+                return next;
+              });
+            }}
+            onUndo={handleUndo}
             onClearTag={() => setActiveTag(null)}
             onNewFile={() => setNewItemModal({ open: true, kind: 'file' })}
             onNewFolder={() => setNewItemModal({ open: true, kind: 'folder' })}
           />
 
-          <FileViewport
-            files={visibleFiles}
-            viewMode={viewMode}
-            selectedFileId={selectedFileId}
-            renamingFileId={renamingFileId}
-            searchQuery={searchQuery}
-            activeTag={activeTag}
-            sortField={sortField}
-            sortDirection={sortDirection}
-            onSelectFile={setSelectedFileId}
-            onStartRename={setRenamingFileId}
-            onCommitRename={handleCommitRename}
-            onCancelRename={() => setRenamingFileId(null)}
-            onOpenItem={handleOpenItem}
-            onContextMenu={(e, file) => setContextMenu({ x: e.clientX, y: e.clientY, file })}
-            onSortChange={handleSortChange}
-            onResetFilters={() => {
-              setSearchQuery('');
-              setActiveTag(null);
-            }}
-            onCreateFolder={() => setNewItemModal({ open: true, kind: 'folder' })}
-          />
+          <div
+            className={`flex-1 min-h-0 flex ${
+              dualPane ? 'flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x divide-[var(--dyn-outline-variant)]' : 'flex-col'
+            }`}
+          >
+            <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+              <FileViewport
+                files={visibleFiles}
+                viewMode={viewMode}
+                selectedFileId={selectedFileId}
+                renamingFileId={renamingFileId}
+                searchQuery={searchQuery}
+                activeTag={activeTag}
+                sortField={sortField}
+                sortDirection={sortDirection}
+                onSelectFile={setSelectedFileId}
+                onStartRename={setRenamingFileId}
+                onCommitRename={handleCommitRename}
+                onCancelRename={() => setRenamingFileId(null)}
+                onOpenItem={handleOpenItem}
+                onContextMenu={(e, file) => setContextMenu({ x: e.clientX, y: e.clientY, file })}
+                onSortChange={handleSortChange}
+                onResetFilters={() => {
+                  setSearchQuery('');
+                  setActiveTag(null);
+                }}
+                onCreateFolder={() => setNewItemModal({ open: true, kind: 'folder' })}
+              />
+            </div>
+
+            {dualPane && (
+              <section
+                aria-label="Panel Kedua"
+                className="w-full lg:w-[40%] xl:w-[38%] min-h-[240px] flex flex-col dyn-surface-low"
+              >
+                <div className="px-3 py-2 border-b dyn-outline-border dyn-surface-mid flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setSecondaryPath(getParentPath(secondaryPath))}
+                      aria-label="Naik direktori panel kedua"
+                      className="inline-flex items-center justify-center w-6 h-6 rounded-[4px] dyn-surface-high text-[#DEE3E8] hover:brightness-115 shrink-0 cursor-pointer"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <FolderOpen className="w-3.5 h-3.5 dyn-primary-text shrink-0" />
+                    <span className="font-mono text-[11.5px] text-[#DEE3E8] truncate">
+                      {secondaryPath.replace('~', '/home/arch')}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setDualPane(false)}
+                    aria-label="Tutup panel kedua"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-[4px] dyn-surface-high text-[#BDC8D1] hover:text-[#DEE3E8] shrink-0 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1">
+                  {(vfs[secondaryPath] ?? []).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onDoubleClick={() => {
+                        if ((item.isDir || item.isArchive) && item.targetPath) {
+                          setSecondaryPath(item.targetPath);
+                        } else {
+                          navigateTabTo(secondaryPath);
+                          setSelectedFileId(item.id);
+                          setPreviewFileId(item.id);
+                        }
+                      }}
+                      className="w-full px-2.5 py-1.5 rounded-[6px] dyn-surface-low-solid border dyn-outline-border hover:border-[var(--dyn-primary)] flex items-center justify-between gap-2 text-left transition-colors duration-150 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <FileIcon
+                          name={item.icon}
+                          className={`w-4 h-4 shrink-0 ${
+                            item.isDir || item.isArchive ? 'dyn-primary-text' : 'text-[#A4CCE6]'
+                          }`}
+                        />
+                        <span className="text-[13px] text-[#DEE3E8] truncate">{item.name}</span>
+                      </div>
+                      <span className="font-mono text-[11px] text-[#BDC8D1] tabular-nums shrink-0">
+                        {item.size}
+                      </span>
+                    </button>
+                  ))}
+                  {(vfs[secondaryPath] ?? []).length === 0 && (
+                    <p className="p-4 text-center font-mono text-[11.5px] text-[#BDC8D1]">
+                      Direktori kosong
+                    </p>
+                  )}
+                </div>
+              </section>
+            )}
+          </div>
 
           <StatusFooter message={statusMessage} />
         </main>
@@ -676,6 +843,14 @@ export default function App() {
         currentPath={activeTab.path}
         onClose={() => setNewItemModal((prev) => ({ ...prev, open: false }))}
         onCreate={handleCreateItem}
+      />
+
+      {/* Export GTK 3 Theme for Thunar */}
+      <ThunarThemeModal
+        open={thunarModalOpen}
+        activeTheme={activeTheme}
+        onClose={() => setThunarModalOpen(false)}
+        onNotify={(msg) => setStatusMessage(msg)}
       />
     </div>
   );

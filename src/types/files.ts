@@ -46,12 +46,18 @@ export interface FileEntry {
   modifiedSort: number;
   tag?: 'lua' | 'json';
   isDir?: boolean;
+  isArchive?: boolean;
   targetPath?: string;
   preview: string;
   wallpaperId?: WallpaperId;
 }
 
 export type VirtualFileSystem = Record<string, FileEntry[]>;
+
+export interface UndoSnapshot {
+  vfs: VirtualFileSystem;
+  description: string;
+}
 
 export interface FileTab {
   id: string;

@@ -1,10 +1,12 @@
 import {
   ArrowUp,
+  Columns2,
   FilePlus,
   FolderPlus,
   LayoutGrid,
   List,
   Terminal,
+  Undo2,
 } from 'lucide-react';
 import type { ViewMode } from '../types/files';
 
@@ -13,9 +15,13 @@ interface BreadcrumbBarProps {
   itemCount: number;
   activeTag: 'lua' | 'json' | null;
   viewMode: ViewMode;
+  dualPane: boolean;
+  canUndo: boolean;
   onNavigateUp: () => void;
   onNavigatePath: (path: string) => void;
   onChangeViewMode: (mode: ViewMode) => void;
+  onToggleDualPane: () => void;
+  onUndo: () => void;
   onClearTag: () => void;
   onNewFile: () => void;
   onNewFolder: () => void;
@@ -44,10 +50,23 @@ function buildBreadcrumbs(path: string): Crumb[] {
     return [{ label: '/home/arch', targetPath: '~/Home' }];
   }
   if (path.startsWith('~/')) {
-    const rest = path.slice(2);
+    const parts = path.slice(2).split('/').filter(Boolean);
+    const crumbs: Crumb[] = [{ label: '/home/arch', targetPath: '~/Home' }];
+    let acc = '~';
+    for (const part of parts) {
+      acc = `${acc}/${part}`;
+      crumbs.push({ label: part, targetPath: acc });
+    }
+    return crumbs;
+  }
+  const absParts = path.split('/').filter(Boolean);
+  if (absParts.length > 2) {
     return [
-      { label: '/home/arch', targetPath: '~/Home' },
-      { label: rest, targetPath: path },
+      { label: `/${absParts[0]}/${absParts[1]}`, targetPath: `/${absParts[0]}/${absParts[1]}` },
+      ...absParts.slice(2).map((p, idx) => ({
+        label: p,
+        targetPath: '/' + absParts.slice(0, idx + 3).join('/'),
+      })),
     ];
   }
   return [{ label: path, targetPath: path }];
@@ -58,9 +77,13 @@ export function BreadcrumbBar({
   itemCount,
   activeTag,
   viewMode,
+  dualPane,
+  canUndo,
   onNavigateUp,
   onNavigatePath,
   onChangeViewMode,
+  onToggleDualPane,
+  onUndo,
   onClearTag,
   onNewFile,
   onNewFolder,
@@ -120,6 +143,30 @@ export function BreadcrumbBar({
         </span>
 
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onUndo}
+            disabled={!canUndo}
+            title="Urungkan aksi terakhir (Ctrl+Z)"
+            aria-label="Urungkan aksi terakhir"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-[6px] dyn-surface-high border dyn-outline-border text-[#BDC8D1] hover:text-[#DEE3E8] hover:brightness-115 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer"
+          >
+            <Undo2 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={onToggleDualPane}
+            aria-pressed={dualPane}
+            title="Panel Ganda / Dual Pane (F3)"
+            aria-label="Aktifkan Panel Ganda"
+            className={`inline-flex items-center justify-center w-7 h-7 rounded-[6px] border transition-all duration-150 cursor-pointer ${
+              dualPane
+                ? 'dyn-container dyn-primary-border'
+                : 'dyn-surface-high dyn-outline-border text-[#BDC8D1] hover:text-[#DEE3E8] hover:brightness-115'
+            }`}
+          >
+            <Columns2 className="w-3.5 h-3.5" />
+          </button>
           <button
             type="button"
             onClick={onNewFolder}

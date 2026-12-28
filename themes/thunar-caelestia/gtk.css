@@ -1,0 +1,250 @@
+/* ============================================================================
+ * Caelestia Files — SCI-HUD Theme untuk Thunar (GTK 3)
+ * Skema Aktif : Glacial Orbit (Tonal Spot)
+ * Seed Accent : #8ED5FF
+ * Lingkungan  : Arch Linux · Hyprland · Caelestia Shell
+ *
+ * Pasang ke: ~/.config/gtk-3.0/gtk.css
+ * (atau ~/.themes/Caelestia-Files/gtk-3.0/gtk.css)
+ * ============================================================================ */
+
+@define-color dyn_primary         #8ED5FF;
+@define-color dyn_on_primary      #00354A;
+@define-color dyn_container       #214B61;
+@define-color dyn_on_container    #D6F0FF;
+@define-color dyn_secondary       #A4CCE6;
+@define-color dyn_tertiary        #FFC176;
+@define-color dyn_surface         #0F1418;
+@define-color dyn_surface_lowest  #0A0F12;
+@define-color dyn_surface_low     #171C20;
+@define-color dyn_surface_mid     #1B2024;
+@define-color dyn_surface_high    #252B2E;
+@define-color dyn_surface_highest #303539;
+@define-color dyn_outline         #3E484F;
+@define-color dyn_text            #DEE3E8;
+@define-color dyn_text_muted      #BDC8D1;
+@define-color dyn_text_dim        #87929A;
+@define-color dyn_error           #FFB4AB;
+@define-color dyn_error_container #93000A;
+
+window.thunar {
+  background-color: @dyn_surface;
+  color: @dyn_text;
+  font-family: "Ubuntu", "Noto Sans", sans-serif;
+  font-size: 13px;
+}
+
+window.thunar paned > separator {
+  background-color: @dyn_outline;
+  min-width: 1px;
+  min-height: 1px;
+}
+
+window.thunar headerbar,
+window.thunar .toolbar,
+window.thunar toolbar {
+  background-color: @dyn_surface_low;
+  border-bottom: 1px solid @dyn_outline;
+  color: @dyn_text;
+  padding: 4px 8px;
+  box-shadow: none;
+}
+
+window.thunar .path-bar {
+  background-color: @dyn_surface_mid;
+  border: 1px solid @dyn_outline;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+window.thunar .path-bar button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: @dyn_text_muted;
+  padding: 3px 8px;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+window.thunar .path-bar button:hover {
+  background-color: @dyn_surface_high;
+  color: @dyn_text;
+}
+
+window.thunar .path-bar button:checked,
+window.thunar .path-bar button.current-dir {
+  background-color: @dyn_container;
+  color: @dyn_on_container;
+  border-color: alpha(@dyn_primary, 0.35);
+}
+
+window.thunar entry,
+dialog entry {
+  background-color: @dyn_surface_lowest;
+  color: @dyn_text;
+  border: 1px solid @dyn_outline;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  caret-color: @dyn_primary;
+  box-shadow: none;
+}
+
+window.thunar entry:focus,
+dialog entry:focus {
+  border-color: @dyn_primary;
+  box-shadow: 0 0 0 1px alpha(@dyn_primary, 0.45);
+}
+
+window.thunar button,
+dialog button {
+  background-color: @dyn_surface_high;
+  color: @dyn_text;
+  border: 1px solid @dyn_outline;
+  border-radius: 6px;
+  padding: 4px 10px;
+  box-shadow: none;
+}
+
+window.thunar button:hover,
+dialog button:hover {
+  background-color: @dyn_surface_highest;
+  border-color: alpha(@dyn_primary, 0.65);
+}
+
+window.thunar button.suggested-action,
+dialog button.suggested-action {
+  background-color: @dyn_primary;
+  color: @dyn_on_primary;
+  border-color: @dyn_primary;
+  font-weight: 600;
+}
+
+window.thunar .sidebar,
+window.thunar .shortcuts-pane {
+  background-color: @dyn_surface_low;
+  color: @dyn_text;
+  border-right: 1px solid @dyn_outline;
+}
+
+window.thunar .sidebar treeview.view,
+window.thunar .shortcuts-pane treeview.view {
+  background-color: @dyn_surface_low;
+  color: @dyn_text;
+  padding: 6px 8px;
+}
+
+window.thunar .sidebar treeview.view:selected,
+window.thunar .sidebar row:selected {
+  background-color: @dyn_container;
+  color: @dyn_on_container;
+  border-radius: 6px;
+}
+
+window.thunar notebook > header {
+  background-color: @dyn_surface_low;
+  border-bottom: 1px solid @dyn_outline;
+  padding: 4px 8px 0 8px;
+}
+
+window.thunar notebook > header > tabs > tab {
+  background-color: transparent;
+  color: @dyn_text_muted;
+  border: 1px solid transparent;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 12px;
+  margin-right: 4px;
+}
+
+window.thunar notebook > header > tabs > tab:checked {
+  background-color: @dyn_surface_highest;
+  color: @dyn_primary;
+  border-color: @dyn_outline;
+  border-bottom-color: @dyn_surface_highest;
+  font-weight: 600;
+}
+
+window.thunar .standard-view,
+window.thunar .view,
+window.thunar iconview.view,
+window.thunar treeview.view {
+  background-color: @dyn_surface;
+  color: @dyn_text;
+}
+
+window.thunar iconview.view:selected,
+window.thunar iconview.view:selected:focus {
+  background-color: @dyn_surface_high;
+  color: @dyn_text;
+  border: 2px solid @dyn_primary;
+  border-radius: 8px;
+}
+
+window.thunar treeview.view:selected,
+window.thunar treeview.view:selected:focus {
+  background-color: @dyn_container;
+  color: @dyn_on_container;
+}
+
+window.thunar treeview.view header button {
+  background-color: @dyn_surface_mid;
+  color: @dyn_text_muted;
+  border: none;
+  border-bottom: 1px solid @dyn_outline;
+  border-radius: 0;
+  padding: 6px 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+window.thunar statusbar {
+  background-color: @dyn_surface_low;
+  color: @dyn_text_muted;
+  border-top: 1px solid @dyn_outline;
+  padding: 4px 12px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+}
+
+menu {
+  background-color: @dyn_surface_mid;
+  color: @dyn_text;
+  border: 1px solid @dyn_outline;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 10px 28px alpha(black, 0.55);
+}
+
+menuitem {
+  border-radius: 5px;
+  padding: 5px 10px;
+  color: @dyn_text;
+}
+
+menuitem:hover {
+  background-color: @dyn_surface_high;
+  color: @dyn_primary;
+}
+
+rubberband,
+.rubberband {
+  background-color: alpha(@dyn_primary, 0.18);
+  border: 1px solid @dyn_primary;
+  border-radius: 4px;
+}
+
+window.thunar scrollbar slider {
+  background-color: alpha(@dyn_outline, 0.8);
+  border-radius: 9999px;
+  min-width: 6px;
+  min-height: 6px;
+  margin: 2px;
+}
+
+window.thunar scrollbar slider:hover {
+  background-color: alpha(@dyn_primary, 0.65);
+}

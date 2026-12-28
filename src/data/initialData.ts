@@ -446,26 +446,119 @@ eval "$(starship init zsh)"`,
     {
       id: 'd2',
       name: 'caelestia-shell-2.5.0.tar.zst',
-      type: 'Arsip Paket AUR',
+      type: 'Arsip Paket AUR (bisa dibuka)',
       icon: 'folder_zip',
       size: '24.6 MB',
       sizeBytes: 25794969,
       perms: '-rw-r--r--',
       modified: '27 Des 12:18',
       modifiedSort: 1798373880,
+      isArchive: true,
+      targetPath: '~/Downloads/caelestia-shell-2.5.0.tar.zst',
       preview: 'Paket AUR caelestia-shell 2.5.0\nKompresi: zstd level 19\nDependensi: quickshell-git, hyprland, matugen',
     },
     {
       id: 'd3',
       name: 'quickshell-git.pkg.tar.zst',
-      type: 'Paket Pacman',
+      type: 'Paket Pacman (bisa dibuka)',
       icon: 'folder_zip',
       size: '18.2 MB',
       sizeBytes: 19084083,
       perms: '-rw-r--r--',
       modified: '25 Des 16:30',
       modifiedSort: 1798216200,
+      isArchive: true,
+      targetPath: '~/Downloads/quickshell-git.pkg.tar.zst',
       preview: 'Build Quickshell Wayland Qt6\nTarget: /usr/bin/quickshell\nStatus tanda tangan: Valid',
+    },
+  ],
+  '~/Downloads/caelestia-shell-2.5.0.tar.zst': [
+    {
+      id: 'arch-c1',
+      name: 'PKGBUILD',
+      type: 'Skrip Build Arch',
+      icon: 'terminal',
+      size: '1.8 KB',
+      sizeBytes: 1843,
+      perms: '-rw-r--r--',
+      modified: '27 Des 12:18',
+      modifiedSort: 1798373880,
+      preview: `pkgname=caelestia-shell
+pkgver=2.5.0
+pkgrel=1
+pkgdesc="Desktop shell Material You berbasis Quickshell untuk Hyprland"
+arch=('x86_64' 'aarch64')
+depends=('quickshell-git' 'hyprland' 'matugen' 'ttf-space-grotesk')`,
+    },
+    {
+      id: 'arch-c2',
+      name: 'shell.qml',
+      type: 'Komponen Antarmuka QML',
+      icon: 'deployed_code',
+      size: '14.2 KB',
+      sizeBytes: 14541,
+      perms: '-rw-r--r--',
+      modified: '27 Des 12:18',
+      modifiedSort: 1798373880,
+      preview: `import Quickshell
+import Quickshell.Hyprland
+
+ShellRoot {
+  // Sinkronisasi warna Material You otomatis
+  Component.onCompleted: console.log("Caelestia Shell aktif")
+}`,
+    },
+    {
+      id: 'arch-c3',
+      name: 'theme.toml',
+      type: 'Manifest Tema RustyFiles',
+      icon: 'palette',
+      size: '2.4 KB',
+      sizeBytes: 2457,
+      perms: '-rw-r--r--',
+      modified: '27 Des 12:18',
+      modifiedSort: 1798373880,
+      preview: `[meta]
+name = "Caelestia Files"
+font = "Ubuntu"
+mono_font = "Space Mono"
+text_percent = 100
+
+[dark]
+bg = "#0F1418"
+panel = "#171C20"
+accent = "#8ED5FF"`,
+    },
+  ],
+  '~/Downloads/quickshell-git.pkg.tar.zst': [
+    {
+      id: 'arch-q1',
+      name: '.PKGINFO',
+      type: 'Metadata Paket Pacman',
+      icon: 'description',
+      size: '642 B',
+      sizeBytes: 642,
+      perms: '-rw-r--r--',
+      modified: '25 Des 16:30',
+      modifiedSort: 1798216200,
+      preview: `pkgname = quickshell-git
+pkgver = 0.2.0.r412-1
+pkgdesc = Flexible toolkit for making desktop shells with QtQuick
+arch = x86_64
+depend = qt6-base
+depend = wayland`,
+    },
+    {
+      id: 'arch-q2',
+      name: 'quickshell',
+      type: 'Biner ELF x86_64',
+      icon: 'terminal',
+      size: '16.4 MB',
+      sizeBytes: 17196646,
+      perms: '-rwxr-xr-x',
+      modified: '25 Des 16:30',
+      modifiedSort: 1798216200,
+      preview: 'Biner executable Wayland Qt6 (/usr/bin/quickshell)\nUkuran terkompresi: 16.4 MB',
     },
   ],
   '~/Documents': [
@@ -514,14 +607,46 @@ Klik Kanan: Menu konteks lengkap`,
     {
       id: 'n1',
       name: 'dotfiles-backup-2026.tar.gz',
-      type: 'Arsip Terkompresi',
+      type: 'Arsip Terkompresi (bisa dibuka)',
       icon: 'folder_zip',
       size: '312 MB',
       sizeBytes: 327155712,
       perms: '-rw-r--r--',
       modified: '27 Des 08:00',
       modifiedSort: 1798358400,
+      isArchive: true,
+      targetPath: '/mnt/nvme-data/dotfiles-backup-2026.tar.gz',
       preview: 'Cadangan lengkap ~/.config (Hyprland, Caelestia, Foot, Neovim, Zsh)\nTotal berkas: 1,428 item\nRasio kompresi: 41.2%',
+    },
+  ],
+  '/mnt/nvme-data/dotfiles-backup-2026.tar.gz': [
+    {
+      id: 'arch-b1',
+      name: 'hyprland.conf',
+      type: 'Konfigurasi Hyprland',
+      icon: 'code',
+      size: '5.3 KB',
+      sizeBytes: 5427,
+      perms: '-rw-r--r--',
+      modified: '27 Des 07:55',
+      modifiedSort: 1798358100,
+      preview: `# Cadangan hyprland.conf (2026)
+bind = SUPER, E, exec, rustyfiles
+windowrulev2 = opacity 0.94 0.88, class:^(rustyfiles|thunar)$`,
+    },
+    {
+      id: 'arch-b2',
+      name: 'config.toml',
+      type: 'Konfigurasi Matugen',
+      icon: 'data_object',
+      size: '1.2 KB',
+      sizeBytes: 1228,
+      perms: '-rw-r--r--',
+      modified: '27 Des 07:55',
+      modifiedSort: 1798358100,
+      preview: `[templates.rustyfiles]
+input_path = "~/.config/matugen/templates/rustyfiles-theme.toml"
+output_path = "~/.config/rustyfiles/themes/caelestia-files/theme.toml"`,
     },
   ],
   '/run/media/arch-usb': [
@@ -582,8 +707,11 @@ export const PARENT_PATH_MAP: Record<string, string> = {
   '~/.config/caelestia/wallpapers': '~/.config/caelestia',
   '~/.config/caelestia': '~/Home',
   '~/Downloads': '~/Home',
+  '~/Downloads/caelestia-shell-2.5.0.tar.zst': '~/Downloads',
+  '~/Downloads/quickshell-git.pkg.tar.zst': '~/Downloads',
   '~/Documents': '~/Home',
   '/mnt/nvme-data': '~/Home',
+  '/mnt/nvme-data/dotfiles-backup-2026.tar.gz': '/mnt/nvme-data',
   '/run/media/arch-usb': '~/Home',
   '~/Home': '~/Home',
 };

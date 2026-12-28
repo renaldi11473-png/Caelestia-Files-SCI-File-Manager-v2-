@@ -1,4 +1,4 @@
-import { Box, Image as ImageIcon, PanelLeft, Pencil, Search, X } from 'lucide-react';
+import { Box, Download, Image as ImageIcon, PanelLeft, Pencil, Search, X } from 'lucide-react';
 import type { WallpaperTheme } from '../types/files';
 
 interface TopBarProps {
@@ -8,6 +8,7 @@ interface TopBarProps {
   onToggleSidebar: () => void;
   onToggleWallpaperDrawer: () => void;
   wallpaperDrawerOpen: boolean;
+  onOpenThunarExport: () => void;
   onQuickRename: () => void;
   canRename: boolean;
 }
@@ -19,6 +20,7 @@ export function TopBar({
   onToggleSidebar,
   onToggleWallpaperDrawer,
   wallpaperDrawerOpen,
+  onOpenThunarExport,
   onQuickRename,
   canRename,
 }: TopBarProps) {
@@ -85,6 +87,16 @@ export function TopBar({
 
       {/* Right: Toolbar Actions */}
       <div className="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={onOpenThunarExport}
+          title="Ekspor tema RustyFiles (theme.toml), installer Linux, dan Thunar GTK 3"
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] dyn-surface-high border dyn-outline-border text-[#DEE3E8] text-[13px] font-medium whitespace-nowrap shrink-0 hover:brightness-115 transition-all duration-150 cursor-pointer"
+        >
+          <Download className="w-4 h-4 dyn-primary-text" aria-hidden="true" />
+          <span>Ekspor Tema</span>
+        </button>
+
         <button
           type="button"
           onClick={onToggleWallpaperDrawer}

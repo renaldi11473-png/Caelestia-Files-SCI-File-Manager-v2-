@@ -1,0 +1,54 @@
+# ============================================================================
+# RustyFiles (Rust + GPUI) — Tema Caelestia Files SCI-HUD
+# Skema Aktif : Glacial Orbit (Tonal Spot)
+# Seed Accent : #8ED5FF
+#
+# Simpan ke: ~/.config/rustyfiles/themes/caelestia-files/theme.toml
+# Lalu pilih di RustyFiles: Settings > Appearance > Theme folder
+# ============================================================================
+
+name = "Caelestia Files — Glacial Orbit"
+font = "Ubuntu"
+mono_font = "Space Mono"
+text_percent = 100
+
+[dark]
+background          = "#0F1418"
+surface             = "#171C20"
+surface_elevated    = "#1B2024"
+surface_hover       = "#252B2E"
+surface_active      = "#303539"
+border              = "#3E484F"
+text                = "#DEE3E8"
+text_muted          = "#BDC8D1"
+text_dim            = "#87929A"
+accent              = "#8ED5FF"
+on_accent           = "#00354A"
+selection_bg        = "#214B61"
+selection_fg        = "#D6F0FF"
+warning             = "#FFC176"
+danger              = "#FFB4AB"
+success             = "#34D399"
+tab_bar             = "#171C20"
+tab_active          = "#303539"
+sidebar             = "#171C20"
+statusbar           = "#171C20"
+input_bg            = "#0A0F12"
+
+[light]
+background          = "#F5FAFF"
+surface             = "#EFF4F9"
+surface_elevated    = "#EAEEF3"
+surface_hover       = "#E4E9EE"
+surface_active      = "#DEE3E8"
+border              = "#BDC8D1"
+text                = "#171C20"
+text_muted          = "#3E484F"
+text_dim            = "#6E7980"
+accent              = "#00668A"
+on_accent           = "#FFFFFF"
+selection_bg        = "#BDE5FF"
+selection_fg        = "#004965"
+warning             = "#855300"
+danger              = "#BA1A1A"
+success             = "#047857"
