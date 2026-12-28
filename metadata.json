@@ -1,0 +1,6 @@
+{
+  "name": "Caelestia Files",
+  "description": "Manajer file bergaya SCI-HUD dengan sinkronisasi warna Material You dinamis berbasis wallpaper untuk lingkungan desktop Hyprland.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

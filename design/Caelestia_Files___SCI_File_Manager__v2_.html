@@ -1,0 +1,863 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caelestia Files — SCI File Manager (v2)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4969fc944a31f1c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#38BDF8',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'light-primary': '#00668A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#38BDF8',
+        'light-on-primary-container': '#004965',
+        'light-secondary': '#3B6379',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDE5FF',
+        'light-on-secondary-container': '#40677E',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1A02B',
+        'light-on-tertiary-container': '#613B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#171C20',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#D6DBDF',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4F9',
+        'light-surface-container': '#EAEEF3',
+        'light-surface-container-high': '#E4E9EE',
+        'light-surface-container-highest': '#DEE3E8',
+        'light-on-surface': '#171C20',
+        'light-surface-variant': '#D9E4ED',
+        'light-on-surface-variant': '#3E484F',
+        'light-outline': '#6E7980',
+        'light-outline-variant': '#BDC8D1',
+        'light-inverse-surface': '#2C3135',
+        'light-inverse-on-surface': '#EDF1F6',
+        'light-inverse-primary': '#7BD0FF',
+        'dark-primary': '#8ED5FF',
+        'dark-on-primary': '#00354A',
+        'dark-primary-container': '#38BDF8',
+        'dark-on-primary-container': '#004965',
+        'dark-secondary': '#A4CCE6',
+        'dark-on-secondary': '#023449',
+        'dark-secondary-container': '#214B61',
+        'dark-on-secondary-container': '#92BAD4',
+        'dark-tertiary': '#FFC176',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#F1A02B',
+        'dark-on-tertiary-container': '#613B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1418',
+        'dark-on-background': '#DEE3E8',
+        'dark-surface': '#0F1418',
+        'dark-surface-dim': '#0F1418',
+        'dark-surface-bright': '#343A3E',
+        'dark-surface-container-lowest': '#0A0F12',
+        'dark-surface-container-low': '#171C20',
+        'dark-surface-container': '#1B2024',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#303539',
+        'dark-on-surface': '#DEE3E8',
+        'dark-surface-variant': '#3E484F',
+        'dark-on-surface-variant': '#BDC8D1',
+        'dark-outline': '#87929A',
+        'dark-outline-variant': '#3E484F',
+        'dark-inverse-surface': '#DEE3E8',
+        'dark-inverse-on-surface': '#2C3135',
+        'dark-inverse-primary': '#00668A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '16px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'theme-morph': '280ms',
+        'drawer-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-morph': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'theme-morph': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Caelestia Dynamic Wallpaper Theme Engine */
+    :root {
+      --dyn-primary: #8ED5FF;
+      --dyn-on-primary: #00354A;
+      --dyn-primary-container: #214B61;
+      --dyn-surface: #0F1418;
+      --dyn-surface-low: #171C20;
+      --dyn-surface-mid: #1B2024;
+      --dyn-surface-high: #252B2E;
+    }
+    .dyn-primary-text { color: var(--dyn-primary) !important; }
+    .dyn-primary-bg { background-color: var(--dyn-primary) !important; color: var(--dyn-on-primary) !important; }
+    .dyn-primary-border { border-color: var(--dyn-primary) !important; }
+    .dyn-container-bg { background-color: var(--dyn-primary-container) !important; }
+    .dyn-surface-bg { background-color: var(--dyn-surface) !important; }
+    .dyn-surface-low-bg { background-color: var(--dyn-surface-low) !important; }
+    .dyn-surface-mid-bg { background-color: var(--dyn-surface-mid) !important; }
+    .dyn-surface-high-bg { background-color: var(--dyn-surface-high) !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div id="app-shell" class="min-h-screen flex flex-col bg-dark-surface dyn-surface-bg relative overflow-x-hidden transition-colors duration-theme-morph ease-theme-morph">
+
+    <!-- Atmospheric Wallpaper Layer -->
+    <div class="pointer-events-none fixed inset-0 z-0 opacity-25">
+      <img id="desktop-wallpaper-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrB77kLTSAiu6E3Zf0JdfEmyq6XZcN4AWSFFml8hjUUTMy9ChQwWB75XG_oH8t14Wa-XcytfRdi8rzFyG9aY23033SwYUAGYYExY7O3WMaByV8gP2oNM7wgGy1YUvRmA0ppMZCsdJn25W6mZfS195ha9yQNhohB7cnuU3mjCGM-oa2Du0cCb50r6dzk-gP8foxgfRmhJqSjp2FPotFrrDOn5K57XEgLOo_5xiglLi2W92KiFuHugDbxy8oaYBQ" alt="Wallpaper Caelestia aktif" class="w-full h-full object-cover" data-stitch-original-src="2a40e70458199c09===../../images/wall_glacial_orbit.jpg">
+    </div>
+
+    <!-- Top SCI Window Bar -->
+    <header class="relative z-20 border-b border-dark-outline-variant bg-dark-surface-container-low/90 backdrop-blur-md dyn-surface-low-bg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button id="toggle-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alihkan rail sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md dyn-primary-text">dock_to_left</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-sm bg-dark-secondary-container dyn-container-bg flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md text-dark-primary dyn-primary-text">deployed_code</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">Caelestia Files</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm px-gutter-xs rounded-xs bg-dark-surface-container-highest text-dark-primary dyn-primary-text">SCI-HUD</span>
+            </div>
+            <span id="telemetry-scheme" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">HYPRLAND 0.57 · SCHEME: GLACIAL ORBIT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Search -->
+      <div class="flex-1 max-w-md min-w-60">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-md text-dark-on-surface-variant absolute left-3">search</span>
+          <input id="file-search-input" type="search" placeholder="Cari file, ekstensi (*.lua, *.json), atau tag..." class="w-full pl-9 pr-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-sm focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Right Toolbar Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="toggle-wallpaper-drawer-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-bright transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text" aria-hidden="true">wallpaper</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Ganti Wallpaper</span>
+        </button>
+
+        <button id="quick-rename-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-dark-primary text-dark-on-primary dyn-primary-bg font-body font-medium hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Ubah Nama (F2)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Caelestia Live Wallpaper & Material You Sync Bar -->
+    <section id="wallpaper-sync-drawer" aria-label="Pemilih Wallpaper Caelestia" class="relative z-20 border-b border-dark-outline-variant bg-dark-surface-container/95 backdrop-blur-md dyn-surface-mid-bg px-gutter-lg py-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text">palette</span>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Sinkronisasi Warna Caelestia (Material You)</h2>
+          <span id="active-scheme-badge" data-design-text-token="label-sm" class="font-mono text-label-sm px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container dyn-container-bg">scheme.json · Tonal Spot</span>
+        </div>
+        <button id="close-wallpaper-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sembunyikan panel wallpaper" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-title-md">expand_less</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <button type="button" data-wallpaper-id="glacial" class="wallpaper-card text-left p-gutter-sm rounded bg-dark-surface-container-low border-2 border-dark-primary dyn-primary-border flex items-center gap-gutter-md transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB77kLTSAiu6E3Zf0JdfEmyq6XZcN4AWSFFml8hjUUTMy9ChQwWB75XG_oH8t14Wa-XcytfRdi8rzFyG9aY23033SwYUAGYYExY7O3WMaByV8gP2oNM7wgGy1YUvRmA0ppMZCsdJn25W6mZfS195ha9yQNhohB7cnuU3mjCGM-oa2Du0cCb50r6dzk-gP8foxgfRmhJqSjp2FPotFrrDOn5K57XEgLOo_5xiglLi2W92KiFuHugDbxy8oaYBQ" alt="Glacial Orbit" class="w-20 h-12 object-cover rounded-xs shrink-0" data-stitch-original-src="2a40e70458199c09===../../images/wall_glacial_orbit.jpg">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Glacial Orbit</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-primary dyn-primary-text">#8ED5FF · Tonal Spot</span>
+          </div>
+        </button>
+
+        <button type="button" data-wallpaper-id="crimson" class="wallpaper-card text-left p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGVfjnkgUku8C5j_5e0zV4npJLlEKx9qCUQaXPDTLbxFsJNJ_3ayl0hebO738dBu9ed_dMA2LqoZ0guUPTc82fIacc5jrGwZ1HTajbFLbNUaQSxxVI0xvuzGOlgBsKoZ-gBLI-Djm53nCyGUBHSrO-wZxepcBlXVZuTtIdmsoorSkvnyiK9QP1VWbf5euLMje_wppVKNILS9Rb2uoJiKr0iC89hzNSwpfeqSQyK6A3KPOb-1HSShF9HmIH8NxR" alt="Crimson Nebula" class="w-20 h-12 object-cover rounded-xs shrink-0" data-stitch-original-src="9ded156130f41b3b===../../images/wall_crimson_nebula.jpg">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Crimson Nebula</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">#FDA4AF · Expressive</span>
+          </div>
+        </button>
+
+        <button type="button" data-wallpaper-id="emerald" class="wallpaper-card text-left p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvgT5XRfCqMI0rVKWAuD-aaO49oQ_QSSBLO3Dj3lLk6M4aN_WEUMQP44tX8g7f4G4rWV3wBnJ5ktfCbzfKh44sSPFP0s9iquMUjBY7OwIf9uFll-zcx89MrOHTyLr7XwC_3dOxtTnOI3eQtu9YE1GQ7j3BhJCfejBGEK2xMHtSWSt2tUrM3EGwSH5x430MN-M1uZELu_Xk1NlNcYXX2347q78AMas8_eyfTwv90VattOz1FVcb88Wu9Wu39SpF" alt="Emerald Matrix" class="w-20 h-12 object-cover rounded-xs shrink-0" data-stitch-original-src="dca4602a589c0e98===../../images/wall_emerald_matrix.jpg">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Emerald Matrix</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">#6EE7B7 · Fidelity</span>
+          </div>
+        </button>
+
+        <button type="button" data-wallpaper-id="amber" class="wallpaper-card text-left p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEY1R_HQw04vP7g_PaA1Pv10pYFesZgGQ17VBvsey8bqu6pHGssdNjwpyz73_7o1XA4oaGcWAw_d7CBriZBCL0MpR_6LvkMpV8Ffhmvykv-hzgQRBPUlJCcwkAjcCjNeTnNbwxW-aOresGIDG0HqBf5S7klcqyuZACm_6SqGwiEHf3rEEKVecJEWViyPbqXcLkMqdymXQNq8mx1U7BsgJjNXQy0-WpwhxumMHyzgogXNzbipxo-0zmLxE" alt="Amber Dune" class="w-20 h-12 object-cover rounded-xs shrink-0" data-stitch-original-src="e7f083e19095bfc2===../../images/wall_amber_dune.jpg">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Amber Dune</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">#FCD34D · Vibrant</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Layout -->
+    <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-[auto_1fr] min-h-screen">
+
+      <!-- Left Navigation Rail / Sidebar -->
+      <aside id="left-sidebar" class="w-full lg:w-60 border-b lg:border-b-0 lg:border-r border-dark-outline-variant bg-dark-surface-container-low/85 backdrop-blur-md dyn-surface-low-bg p-gutter-md flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="sidebar-label font-mono text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm">Direktori Sistem</span>
+          <nav aria-label="Direktori Sistem" class="flex flex-col gap-gutter-xs">
+            <button type="button" data-nav-path="~/.config/caelestia" class="nav-place-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container dyn-container-bg text-left">
+              <span class="material-symbols-outlined text-title-md dyn-primary-text">tune</span>
+              <span class="sidebar-label font-body text-label-lg">Caelestia Config</span>
+            </button>
+            <button type="button" data-nav-path="~/Home" class="nav-place-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text">home</span>
+              <span class="sidebar-label font-body text-label-lg">Home (/home/arch)</span>
+            </button>
+            <button type="button" data-nav-path="~/Downloads" class="nav-place-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text">download</span>
+              <span class="sidebar-label font-body text-label-lg">Downloads</span>
+            </button>
+            <button type="button" data-nav-path="~/Documents" class="nav-place-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text">description</span>
+              <span class="sidebar-label font-body text-label-lg">Documents</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="sidebar-label font-mono text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm">Drive &amp; Mount</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-nav-path="/mnt/nvme-data" class="nav-place-btn flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-tertiary">hard_drive</span>
+                <span class="sidebar-label font-body text-label-lg">NVMe Data</span>
+              </div>
+              <span class="sidebar-label font-mono text-label-sm text-dark-on-surface-variant tabular-nums">72%</span>
+            </button>
+            <button type="button" data-nav-path="/run/media/arch-usb" class="nav-place-btn flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-tertiary">usb</span>
+                <span class="sidebar-label font-body text-label-lg">ARCH_LIVE</span>
+              </div>
+              <span class="sidebar-label font-mono text-label-sm text-dark-on-surface-variant">EXT4</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="sidebar-label font-mono text-label-sm text-dark-on-surface-variant uppercase px-gutter-sm">Tag &amp; Riwayat</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-filter-tag="lua" class="nav-tag-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-primary dyn-primary-bg shrink-0"></span>
+              <span class="sidebar-label font-body text-body-sm">Hyprland Lua</span>
+            </button>
+            <button type="button" data-filter-tag="json" class="nav-tag-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface hover:bg-dark-surface-container-high text-left">
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-tertiary shrink-0"></span>
+              <span class="sidebar-label font-body text-body-sm">Skema JSON</span>
+            </button>
+            <button type="button" data-nav-path="~/.config/caelestia" class="nav-place-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container-high text-left">
+              <span class="material-symbols-outlined text-title-md">history</span>
+              <span class="sidebar-label font-body text-body-sm">Baru: caelestia</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Tabbed File Viewport -->
+      <main class="flex flex-col bg-dark-surface/80 backdrop-blur-sm min-w-0">
+
+        <!-- Multi-Tab Strip -->
+        <div class="border-b border-dark-outline-variant bg-dark-surface-container-low/90 dyn-surface-low-bg px-gutter-md pt-gutter-sm pb-gutter-xs flex items-center gap-gutter-sm overflow-x-auto">
+          <div id="tabs-container" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" aria-label="Tab Direktori Terbuka" class="flex items-center gap-gutter-xs flex-wrap"></div>
+
+          <button id="add-tab-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" title="Buka Tab Baru (Ctrl+T)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-bright transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm">Tab Baru</span>
+          </button>
+        </div>
+
+        <!-- Navigation & Path Breadcrumb Bar -->
+        <div class="border-b border-dark-outline-variant bg-dark-surface-container/70 dyn-surface-mid-bg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <button id="nav-up-btn" type="button" aria-label="Naik ke direktori induk" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright">
+              <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+            </button>
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-title-md text-dark-primary dyn-primary-text">terminal</span>
+              <span id="current-path-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface">/home/arch/.config/caelestia</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="item-count-badge" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">8 item</span>
+            <div class="flex items-center rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant p-0.5">
+              <button id="view-grid-btn" type="button" aria-label="Tampilan Grid" class="px-gutter-sm py-gutter-xs rounded-xs bg-dark-secondary-container text-dark-on-secondary-container dyn-container-bg">
+                <span class="material-symbols-outlined text-title-md">grid_view</span>
+              </button>
+              <button id="view-list-btn" type="button" aria-label="Tampilan Daftar" class="px-gutter-sm py-gutter-xs rounded-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-title-md">view_list</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- File Items Grid / List -->
+        <div class="flex-1 p-gutter-lg overflow-y-auto">
+          <div id="file-viewport" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch"></div>
+        </div>
+
+        <!-- Status Telemetry Bar -->
+        <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low/90 dyn-surface-low-bg px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+          <span id="status-message" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Siap · Klik 2x folder untuk masuk · Klik 2x nama file atau tekan F2 untuk ubah nama</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-primary dyn-primary-text tabular-nums">BTRFS · ZSTD · RW</span>
+        </footer>
+      </main>
+
+    </div>
+  </div>
+
+  <script data-stitch-original-script="2a40e70458199c09===../../images/wall_glacial_orbit.jpg|||9ded156130f41b3b===../../images/wall_crimson_nebula.jpg|||dca4602a589c0e98===../../images/wall_emerald_matrix.jpg|||e7f083e19095bfc2===../../images/wall_amber_dune.jpg">
+    (function () {
+      var WALLPAPERS = {
+        glacial: {
+          name: 'Glacial Orbit',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB77kLTSAiu6E3Zf0JdfEmyq6XZcN4AWSFFml8hjUUTMy9ChQwWB75XG_oH8t14Wa-XcytfRdi8rzFyG9aY23033SwYUAGYYExY7O3WMaByV8gP2oNM7wgGy1YUvRmA0ppMZCsdJn25W6mZfS195ha9yQNhohB7cnuU3mjCGM-oa2Du0cCb50r6dzk-gP8foxgfRmhJqSjp2FPotFrrDOn5K57XEgLOo_5xiglLi2W92KiFuHugDbxy8oaYBQ',
+          variant: 'Tonal Spot',
+          hex: '#8ED5FF',
+          primary: '#8ED5FF',
+          onPrimary: '#00354A',
+          container: '#214B61',
+          surface: '#0F1418',
+          surfaceLow: '#171C20',
+          surfaceMid: '#1B2024',
+          surfaceHigh: '#252B2E'
+        },
+        crimson: {
+          name: 'Crimson Nebula',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDGVfjnkgUku8C5j_5e0zV4npJLlEKx9qCUQaXPDTLbxFsJNJ_3ayl0hebO738dBu9ed_dMA2LqoZ0guUPTc82fIacc5jrGwZ1HTajbFLbNUaQSxxVI0xvuzGOlgBsKoZ-gBLI-Djm53nCyGUBHSrO-wZxepcBlXVZuTtIdmsoorSkvnyiK9QP1VWbf5euLMje_wppVKNILS9Rb2uoJiKr0iC89hzNSwpfeqSQyK6A3KPOb-1HSShF9HmIH8NxR',
+          variant: 'Expressive',
+          hex: '#FDA4AF',
+          primary: '#FDA4AF',
+          onPrimary: '#4C0519',
+          container: '#5C1D2E',
+          surface: '#160E12',
+          surfaceLow: '#1F1419',
+          surfaceMid: '#26191F',
+          surfaceHigh: '#322129'
+        },
+        emerald: {
+          name: 'Emerald Matrix',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBvgT5XRfCqMI0rVKWAuD-aaO49oQ_QSSBLO3Dj3lLk6M4aN_WEUMQP44tX8g7f4G4rWV3wBnJ5ktfCbzfKh44sSPFP0s9iquMUjBY7OwIf9uFll-zcx89MrOHTyLr7XwC_3dOxtTnOI3eQtu9YE1GQ7j3BhJCfejBGEK2xMHtSWSt2tUrM3EGwSH5x430MN-M1uZELu_Xk1NlNcYXX2347q78AMas8_eyfTwv90VattOz1FVcb88Wu9Wu39SpF',
+          variant: 'Fidelity',
+          hex: '#6EE7B7',
+          primary: '#6EE7B7',
+          onPrimary: '#022C22',
+          container: '#134E3A',
+          surface: '#0C1512',
+          surfaceLow: '#131F1B',
+          surfaceMid: '#182621',
+          surfaceHigh: '#20332C'
+        },
+        amber: {
+          name: 'Amber Dune',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBEY1R_HQw04vP7g_PaA1Pv10pYFesZgGQ17VBvsey8bqu6pHGssdNjwpyz73_7o1XA4oaGcWAw_d7CBriZBCL0MpR_6LvkMpV8Ffhmvykv-hzgQRBPUlJCcwkAjcCjNeTnNbwxW-aOresGIDG0HqBf5S7klcqyuZACm_6SqGwiEHf3rEEKVecJEWViyPbqXcLkMqdymXQNq8mx1U7BsgJjNXQy0-WpwhxumMHyzgogXNzbipxo-0zmLxE',
+          variant: 'Vibrant',
+          hex: '#FCD34D',
+          primary: '#FCD34D',
+          onPrimary: '#451A03',
+          container: '#5C3A0B',
+          surface: '#16130D',
+          surfaceLow: '#1F1B13',
+          surfaceMid: '#262118',
+          surfaceHigh: '#332C20'
+        }
+      };
+
+      var VFS = {
+        '~/.config/caelestia': [
+          { id: 'f1', name: 'hypr-vars.lua', type: 'Skrip Konfigurasi Lua', icon: 'code', size: '4.2 KB', perms: '-rw-r--r--', modified: '27 Des 21:04', tag: 'lua', preview: 'local terminal = "foot"\nlocal shell = "caelestia"\n-- Hyprland border sync' },
+          { id: 'f2', name: 'hypr-user.lua', type: 'Aturan Jendela Hyprland', icon: 'code', size: '2.8 KB', perms: '-rw-r--r--', modified: '27 Des 20:41', tag: 'lua', preview: 'hl.windowrule("float", "caelestia-files")\nhl.monitor("DP-1", "preferred")' },
+          { id: 'f3', name: 'shell.json', type: 'Konfigurasi Quickshell', icon: 'data_object', size: '6.1 KB', perms: '-rw-r--r--', modified: '27 Des 19:55', tag: 'json', preview: '{\n  "bar": { "persistent": true },\n  "blur": true\n}' },
+          { id: 'f4', name: 'scheme.json', type: 'Palet Material You Aktif', icon: 'palette', size: '3.4 KB', perms: '-rw-r--r--', modified: '27 Des 21:10', tag: 'json', preview: '{\n  "scheme": "dynamic",\n  "variant": "tonal_spot"\n}' },
+          { id: 'f5', name: 'cli.json', type: 'Pengaturan caelestia-cli', icon: 'terminal', size: '1.5 KB', perms: '-rw-r--r--', modified: '26 Des 14:20', tag: 'json', preview: '{\n  "wallpaperDir": "~/Pictures/Wallpapers"\n}' },
+          { id: 'f6', name: 'wallpapers', type: 'Direktori · 4 berkas', icon: 'folder', size: '48.4 MB', perms: 'drwxr-xr-x', modified: '27 Des 18:30', isDir: true, targetPath: '~/.config/caelestia/wallpapers', preview: 'Direktori berisi 4 wallpaper aktif Caelestia.' },
+          { id: 'f7', name: 'theme-sync.sh', type: 'Skrip Otomasi Fish/Bash', icon: 'terminal', size: '1.1 KB', perms: '-rwxr-xr-x', modified: '25 Des 09:12', preview: '#!/usr/bin/env bash\ncaelestia scheme dyn' },
+          { id: 'f8', name: 'quickshell-hud.qml', type: 'Komponen Antarmuka QML', icon: 'deployed_code', size: '9.7 KB', perms: '-rw-r--r--', modified: '27 Des 17:02', preview: 'PanelWindow {\n  color: Colors.surface\n}' }
+        ],
+        '~/.config/caelestia/wallpapers': [
+          { id: 'w1', name: 'wall_glacial_orbit.jpg', type: 'Wallpaper · Tonal Spot', icon: 'image', size: '12.1 MB', perms: '-rw-r--r--', modified: '27 Des 18:30', preview: 'Resolusi 3840x2160 · Seed #8ED5FF' },
+          { id: 'w2', name: 'wall_crimson_nebula.jpg', type: 'Wallpaper · Expressive', icon: 'image', size: '11.8 MB', perms: '-rw-r--r--', modified: '27 Des 18:28', preview: 'Resolusi 3840x2160 · Seed #FDA4AF' },
+          { id: 'w3', name: 'wall_emerald_matrix.jpg', type: 'Wallpaper · Fidelity', icon: 'image', size: '12.4 MB', perms: '-rw-r--r--', modified: '27 Des 18:25', preview: 'Resolusi 3840x2160 · Seed #6EE7B7' },
+          { id: 'w4', name: 'wall_amber_dune.jpg', type: 'Wallpaper · Vibrant', icon: 'image', size: '12.1 MB', perms: '-rw-r--r--', modified: '27 Des 18:20', preview: 'Resolusi 3840x2160 · Seed #FCD34D' }
+        ],
+        '~/Home': [
+          { id: 'h1', name: '.config', type: 'Direktori · Caelestia', icon: 'folder', size: '124 MB', perms: 'drwxr-xr-x', modified: '27 Des 21:00', isDir: true, targetPath: '~/.config/caelestia', preview: 'Konfigurasi desktop & dotfiles Arch Linux.' },
+          { id: 'h2', name: 'Downloads', type: 'Direktori · 4 berkas', icon: 'folder', size: '3.4 GB', perms: 'drwxr-xr-x', modified: '27 Des 15:40', isDir: true, targetPath: '~/Downloads', preview: 'Unduhan paket AUR & citra ISO.' },
+          { id: 'h3', name: 'Documents', type: 'Direktori · 2 berkas', icon: 'folder', size: '18.5 MB', perms: 'drwxr-xr-x', modified: '24 Des 10:15', isDir: true, targetPath: '~/Documents', preview: 'Catatan konfigurasi Hyprland.' },
+          { id: 'h4', name: '.zshrc', type: 'Konfigurasi Shell', icon: 'terminal', size: '3.1 KB', perms: '-rw-r--r--', modified: '20 Des 11:05', preview: 'export PATH="$HOME/.local/bin:$PATH"' }
+        ],
+        '~/Downloads': [
+          { id: 'd1', name: 'archlinux-2026.12.01-x86_64.iso', type: 'Citra Disk ISO', icon: 'album', size: '1.18 GB', perms: '-rw-r--r--', modified: '27 Des 15:40', preview: 'Arch Linux Official ISO · SHA256 verified' },
+          { id: 'd2', name: 'caelestia-shell-2.5.0.tar.zst', type: 'Arsip Paket AUR', icon: 'folder_zip', size: '24.6 MB', perms: '-rw-r--r--', modified: '27 Des 12:18', preview: 'Paket AUR caelestia-shell 2.5.0' },
+          { id: 'd3', name: 'quickshell-git.pkg.tar.zst', type: 'Paket Pacman', icon: 'folder_zip', size: '18.2 MB', perms: '-rw-r--r--', modified: '25 Des 16:30', preview: 'Build Quickshell Wayland Qt6' }
+        ],
+        '~/Documents': [
+          { id: 'doc1', name: 'catatan-hyprland.md', type: 'Dokumen Markdown', icon: 'description', size: '8.4 KB', perms: '-rw-r--r--', modified: '24 Des 10:15', preview: '# Keybinds Caelestia\nSuper + T -> Terminal' },
+          { id: 'doc2', name: 'keymap-arch.txt', type: 'Berkas Teks', icon: 'description', size: '2.1 KB', perms: '-rw-r--r--', modified: '22 Des 08:45', preview: 'F2: Rename | Ctrl+T: New Tab' }
+        ],
+        '/mnt/nvme-data': [
+          { id: 'n1', name: 'dotfiles-backup-2026.tar.gz', type: 'Arsip Terkompresi', icon: 'folder_zip', size: '312 MB', perms: '-rw-r--r--', modified: '27 Des 08:00', preview: 'Cadangan lengkap ~/.config' }
+        ],
+        '/run/media/arch-usb': [
+          { id: 'u1', name: 'install-caelestia.sh', type: 'Skrip Instalasi', icon: 'terminal', size: '3.9 KB', perms: '-rwxr-xr-x', modified: '15 Des 14:22', preview: 'paru -S caelestia-shell' }
+        ]
+      };
+
+      var state = {
+        tabs: [
+          { id: 't1', path: '~/.config/caelestia', label: 'caelestia', icon: 'folder_open' },
+          { id: 't2', path: '~/Downloads', label: 'Downloads', icon: 'download' }
+        ],
+        activeTabId: 't1',
+        selectedFileId: 'f1',
+        renamingFileId: null,
+        viewMode: 'grid',
+        searchQuery: '',
+        tagFilter: null,
+        sidebarCollapsed: false
+      };
+
+      var els = {
+        tabsContainer: document.getElementById('tabs-container'),
+        addTabBtn: document.getElementById('add-tab-btn'),
+        navUpBtn: document.getElementById('nav-up-btn'),
+        fileViewport: document.getElementById('file-viewport'),
+        pathReadout: document.getElementById('current-path-readout'),
+        itemCountBadge: document.getElementById('item-count-badge'),
+        statusMsg: document.getElementById('status-message'),
+        searchInput: document.getElementById('file-search-input'),
+        viewGridBtn: document.getElementById('view-grid-btn'),
+        viewListBtn: document.getElementById('view-list-btn'),
+        quickRenameBtn: document.getElementById('quick-rename-btn'),
+        wallpaperDrawer: document.getElementById('wallpaper-sync-drawer'),
+        toggleWallpaperBtn: document.getElementById('toggle-wallpaper-drawer-btn'),
+        closeWallpaperBtn: document.getElementById('close-wallpaper-drawer-btn'),
+        desktopWallpaperBg: document.getElementById('desktop-wallpaper-bg'),
+        telemetryScheme: document.getElementById('telemetry-scheme'),
+        activeSchemeBadge: document.getElementById('active-scheme-badge'),
+        leftSidebar: document.getElementById('left-sidebar'),
+        toggleSidebarBtn: document.getElementById('toggle-sidebar-btn')
+      };
+
+      function getActiveTab() {
+        return state.tabs.find(function (t) { return t.id === state.activeTabId; }) || state.tabs[0];
+      }
+
+      function getCurrentFiles() {
+        var tab = getActiveTab();
+        var list = VFS[tab.path] || [];
+        return list.filter(function (item) {
+          var matchesSearch = !state.searchQuery || item.name.toLowerCase().indexOf(state.searchQuery.toLowerCase()) !== -1;
+          var matchesTag = !state.tagFilter || item.tag === state.tagFilter;
+          return matchesSearch && matchesTag;
+        });
+      }
+
+      function applyWallpaperTheme(wallId) {
+        var w = WALLPAPERS[wallId];
+        if (!w) return;
+        var root = document.documentElement.style;
+        root.setProperty('--dyn-primary', w.primary);
+        root.setProperty('--dyn-on-primary', w.onPrimary);
+        root.setProperty('--dyn-primary-container', w.container);
+        root.setProperty('--dyn-surface', w.surface);
+        root.setProperty('--dyn-surface-low', w.surfaceLow);
+        root.setProperty('--dyn-surface-mid', w.surfaceMid);
+        root.setProperty('--dyn-surface-high', w.surfaceHigh);
+
+        els.desktopWallpaperBg.src = w.img;
+        els.telemetryScheme.textContent = 'HYPRLAND 0.57 · SCHEME: ' + w.name.toUpperCase();
+        els.activeSchemeBadge.textContent = 'scheme.json · ' + w.variant;
+        els.statusMsg.textContent = 'Tema Caelestia diperbarui ke ' + w.name + ' (' + w.hex + ')';
+
+        document.querySelectorAll('.wallpaper-card').forEach(function (card) {
+          var isSelected = card.getAttribute('data-wallpaper-id') === wallId;
+          card.className = isSelected
+            ? 'wallpaper-card text-left p-gutter-sm rounded bg-dark-surface-container-low border-2 border-dark-primary dyn-primary-border flex items-center gap-gutter-md transition-colors duration-state-change'
+            : 'wallpaper-card text-left p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center gap-gutter-md transition-colors duration-state-change';
+        });
+      }
+
+      function renderTabs() {
+        els.tabsContainer.innerHTML = '';
+        state.tabs.forEach(function (tab) {
+          var isActive = tab.id === state.activeTabId;
+          var btn = document.createElement('div');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.className = isActive
+            ? 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-highest text-dark-primary dyn-primary-text border border-dark-outline-variant cursor-pointer transition-colors duration-state-change'
+            : 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm text-dark-on-surface-variant hover:bg-dark-surface-container-high cursor-pointer transition-colors duration-state-change';
+
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-title-md';
+          icon.textContent = tab.icon || 'folder';
+
+          var label = document.createElement('span');
+          label.setAttribute('data-design-text-token', 'label-lg');
+          label.className = 'font-body text-label-lg';
+          label.textContent = tab.label;
+
+          btn.appendChild(icon);
+          btn.appendChild(label);
+
+          if (state.tabs.length > 1) {
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.setAttribute('aria-label', 'Tutup tab ' + tab.label);
+            closeBtn.className = 'ml-1 rounded-xs hover:bg-dark-surface-bright p-0.5 text-dark-on-surface-variant hover:text-dark-on-surface';
+            closeBtn.innerHTML = '<span class="material-symbols-outlined text-body-sm">close</span>';
+            closeBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              closeTab(tab.id);
+            });
+            btn.appendChild(closeBtn);
+          }
+
+          btn.addEventListener('click', function () {
+            state.activeTabId = tab.id;
+            state.renamingFileId = null;
+            var files = getCurrentFiles();
+            state.selectedFileId = files.length ? files[0].id : null;
+            renderAll();
+          });
+
+          els.tabsContainer.appendChild(btn);
+        });
+      }
+
+      function closeTab(tabId) {
+        if (state.tabs.length <= 1) return;
+        var idx = state.tabs.findIndex(function (t) { return t.id === tabId; });
+        state.tabs = state.tabs.filter(function (t) { return t.id !== tabId; });
+        if (state.activeTabId === tabId) {
+          var nextTab = state.tabs[Math.max(0, idx - 1)];
+          state.activeTabId = nextTab.id;
+          var files = getCurrentFiles();
+          state.selectedFileId = files.length ? files[0].id : null;
+        }
+        renderAll();
+      }
+
+      function addNewTab(path) {
+        var targetPath = path || '~/Home';
+        var label = targetPath.split('/').pop() || 'Home';
+        var newId = 't' + Date.now();
+        state.tabs.push({ id: newId, path: targetPath, label: label, icon: 'folder_open' });
+        state.activeTabId = newId;
+        state.renamingFileId = null;
+        var files = getCurrentFiles();
+        state.selectedFileId = files.length ? files[0].id : null;
+        els.statusMsg.textContent = 'Tab baru dibuka: ' + targetPath;
+        renderAll();
+      }
+
+      function navigateTabTo(path) {
+        var tab = getActiveTab();
+        tab.path = path;
+        tab.label = path.split('/').pop() || 'Home';
+        state.tagFilter = null;
+        state.renamingFileId = null;
+        var files = getCurrentFiles();
+        state.selectedFileId = files.length ? files[0].id : null;
+        renderAll();
+      }
+
+      function commitRename(fileId, newName) {
+        var trimmed = (newName || '').trim();
+        if (!trimmed) {
+          state.renamingFileId = null;
+          renderFiles();
+          return;
+        }
+        var tab = getActiveTab();
+        var list = VFS[tab.path] || [];
+        var target = list.find(function (f) { return f.id === fileId; });
+        if (target && target.name !== trimmed) {
+          var oldName = target.name;
+          target.name = trimmed;
+          els.statusMsg.textContent = 'Berhasil ubah nama: ' + oldName + ' → ' + trimmed;
+        }
+        state.renamingFileId = null;
+        renderAll();
+      }
+
+      function renderFiles() {
+        var tab = getActiveTab();
+        var files = getCurrentFiles();
+        els.pathReadout.textContent = tab.path.replace('~', '/home/arch');
+        els.itemCountBadge.textContent = files.length + ' item';
+
+        if (state.viewMode === 'grid') {
+          els.fileViewport.className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch';
+        } else {
+          els.fileViewport.className = 'flex flex-col gap-gutter-xs';
+        }
+
+        els.fileViewport.innerHTML = '';
+        files.forEach(function (file) {
+          var isSelected = file.id === state.selectedFileId;
+          var isRenaming = file.id === state.renamingFileId;
+
+          var card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('data-component-id', 'card-interactive-2');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+
+          if (state.viewMode === 'grid') {
+            card.className = isSelected
+              ? 'p-gutter-md rounded bg-dark-surface-container-high dyn-surface-high-bg border-2 border-dark-primary dyn-primary-border flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change'
+              : 'p-gutter-md rounded bg-dark-surface-container-low dyn-surface-low-bg border border-dark-outline-variant hover:border-dark-primary flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change';
+
+            var topRow = document.createElement('div');
+            topRow.className = 'flex items-center justify-between gap-gutter-sm';
+            topRow.innerHTML = '<span class="material-symbols-outlined text-headline-lg ' + (file.isDir ? 'text-dark-primary dyn-primary-text' : 'text-dark-secondary') + '">' + file.icon + '</span>' +
+              '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">' + file.size + '</span>';
+            card.appendChild(topRow);
+
+            var nameWrap = document.createElement('div');
+            if (isRenaming) {
+              var input = document.createElement('input');
+              input.type = 'text';
+              input.value = file.name;
+              input.className = 'w-full px-gutter-sm py-gutter-xs rounded-xs bg-dark-surface-container-lowest border border-dark-primary text-dark-on-surface font-mono text-mono-sm focus:outline-none';
+              input.addEventListener('click', function (e) { e.stopPropagation(); });
+              input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') commitRename(file.id, input.value);
+                if (e.key === 'Escape') { state.renamingFileId = null; renderFiles(); }
+              });
+              input.addEventListener('blur', function () { commitRename(file.id, input.value); });
+              nameWrap.appendChild(input);
+              setTimeout(function () { input.focus(); input.select(); }, 10);
+            } else {
+              var title = document.createElement('p');
+              title.setAttribute('data-design-text-token', 'body-md');
+              title.className = 'font-body text-body-md text-dark-on-surface font-medium break-all';
+              title.textContent = file.name;
+              title.addEventListener('dblclick', function (e) {
+                e.stopPropagation();
+                state.selectedFileId = file.id;
+                state.renamingFileId = file.id;
+                renderAll();
+              });
+              nameWrap.appendChild(title);
+            }
+            card.appendChild(nameWrap);
+
+            var metaRow = document.createElement('div');
+            metaRow.className = 'flex items-center justify-between gap-gutter-xs mt-auto pt-gutter-xs';
+            metaRow.innerHTML = '<span class="font-mono text-label-sm text-dark-on-surface-variant">' + file.perms + '</span>' +
+              '<span class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">' + file.modified + '</span>';
+            card.appendChild(metaRow);
+          } else {
+            card.className = isSelected
+              ? 'px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high dyn-surface-high-bg border border-dark-primary dyn-primary-border flex items-center justify-between gap-gutter-md cursor-pointer'
+              : 'px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-low dyn-surface-low-bg border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between gap-gutter-md cursor-pointer';
+
+            var left = document.createElement('div');
+            left.className = 'flex items-center gap-gutter-md min-w-0 flex-1';
+            var ic = document.createElement('span');
+            ic.className = 'material-symbols-outlined text-title-md ' + (file.isDir ? 'text-dark-primary dyn-primary-text' : 'text-dark-secondary');
+            ic.textContent = file.icon;
+            left.appendChild(ic);
+
+            var nm = document.createElement('span');
+            nm.className = 'font-body text-body-md text-dark-on-surface break-all';
+            nm.textContent = file.name;
+            left.appendChild(nm);
+            card.appendChild(left);
+
+            var right = document.createElement('div');
+            right.className = 'flex items-center gap-gutter-lg shrink-0';
+            right.innerHTML = '<span class="font-mono text-label-sm text-dark-on-surface-variant">' + file.perms + '</span>' +
+              '<span class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums w-16 text-right">' + file.size + '</span>';
+            card.appendChild(right);
+          }
+
+          card.addEventListener('click', function () {
+            state.selectedFileId = file.id;
+            renderAll();
+          });
+
+          if (file.isDir && file.targetPath) {
+            card.addEventListener('dblclick', function () {
+              navigateTabTo(file.targetPath);
+            });
+          }
+
+          els.fileViewport.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderFiles();
+      }
+
+      els.addTabBtn.addEventListener('click', function () { addNewTab('~/Home'); });
+      els.navUpBtn.addEventListener('click', function () {
+        var tab = getActiveTab();
+        if (tab.path === '~/.config/caelestia/wallpapers') navigateTabTo('~/.config/caelestia');
+        else navigateTabTo('~/Home');
+      });
+      els.quickRenameBtn.addEventListener('click', function () {
+        if (state.selectedFileId) {
+          state.renamingFileId = state.selectedFileId;
+          renderFiles();
+        }
+      });
+      els.searchInput.addEventListener('input', function (e) {
+        state.searchQuery = e.target.value;
+        state.tagFilter = null;
+        renderFiles();
+      });
+      els.viewGridBtn.addEventListener('click', function () {
+        state.viewMode = 'grid';
+        els.viewGridBtn.className = 'px-gutter-sm py-gutter-xs rounded-xs bg-dark-secondary-container text-dark-on-secondary-container dyn-container-bg';
+        els.viewListBtn.className = 'px-gutter-sm py-gutter-xs rounded-xs text-dark-on-surface-variant hover:text-dark-on-surface';
+        renderFiles();
+      });
+      els.viewListBtn.addEventListener('click', function () {
+        state.viewMode = 'list';
+        els.viewListBtn.className = 'px-gutter-sm py-gutter-xs rounded-xs bg-dark-secondary-container text-dark-on-secondary-container dyn-container-bg';
+        els.viewGridBtn.className = 'px-gutter-sm py-gutter-xs rounded-xs text-dark-on-surface-variant hover:text-dark-on-surface';
+        renderFiles();
+      });
+      document.querySelectorAll('.nav-place-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          navigateTabTo(btn.getAttribute('data-nav-path'));
+        });
+      });
+      document.querySelectorAll('.nav-tag-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tag = btn.getAttribute('data-filter-tag');
+          state.tagFilter = state.tagFilter === tag ? null : tag;
+          renderFiles();
+        });
+      });
+      document.querySelectorAll('.wallpaper-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          applyWallpaperTheme(card.getAttribute('data-wallpaper-id'));
+        });
+      });
+      els.toggleWallpaperBtn.addEventListener('click', function () {
+        els.wallpaperDrawer.hidden = !els.wallpaperDrawer.hidden;
+      });
+      els.closeWallpaperBtn.addEventListener('click', function () {
+        els.wallpaperDrawer.hidden = true;
+      });
+      els.toggleSidebarBtn.addEventListener('click', function () {
+        state.sidebarCollapsed = !state.sidebarCollapsed;
+        document.querySelectorAll('.sidebar-label').forEach(function (lbl) {
+          lbl.hidden = state.sidebarCollapsed;
+        });
+        els.leftSidebar.classList.toggle('lg:w-60', !state.sidebarCollapsed);
+        els.leftSidebar.classList.toggle('lg:w-16', state.sidebarCollapsed);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'F2' && state.selectedFileId && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          state.renamingFileId = state.selectedFileId;
+          renderFiles();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
